@@ -5,6 +5,7 @@ All notable changes to RustPS5Emu (RPS5E) are listed here. Versions follow [Sema
 ## [Unreleased]
 
 ### Added
+- A Nix flake for NixOS: `nix run` starts the launcher with Vulkan, OpenGL, SDL3, FFmpeg and the other native libraries available, and `nix profile install .` installs the launcher and CLI with their desktop entry. CI checks the flake on pull requests.
 - Grand Theft Auto VI renders its own 1920x1080 mode when the emulated display is 1080p (a built-in patch; `--display-resolution 2160p` keeps 3840x2160).
 - `RPS5E_COMPILE_LARGE_CACHE=1` (Linux): compute pipelines of very large shader modules are built on the processor's cores with the largest L3 cache, where the GPU driver's compiler runs almost twice as fast (a processor with a stacked cache on one core complex).
 - `RPS5E_VRAM_REPORT=<seconds>`: a periodic `[vram]` log entry that says where device memory is (cached images by format, size, last use, guest region and idle time, images over uncommitted pages, guest memory held by several images, buffer mirrors, pools and rings, heap budgets and usage, the unaccounted part, and the collection marks). Off by default; see `docs/ENVIRONMENT.md`.

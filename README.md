@@ -81,6 +81,15 @@ The binaries end up in `target/release/`:
 | `rps5e` | the launcher (GUI); with a command it acts as the CLI |
 | `rps5e-cli` | the command line; without a command it opens the launcher too |
 
+On NixOS, run directly from GitHub with all native dependencies included:
+
+```sh
+nix run github:keklick1337/rps5e             # build and open the launcher
+nix run github:keklick1337/rps5e -- --version
+```
+
+In a repository checkout, `nix run` starts the launcher. Typical NixOS desktops already have hardware graphics enabled; installation and graphics details are in [BUILD.md](BUILD.md#nixos).
+
 Windows builds (native with MSYS2, or cross-compiled from Linux) produce `rps5e.exe` and `rps5e-cli.exe` with the same roles. Requirements, the Windows steps and release packaging are in [BUILD.md](BUILD.md).
 
 **Host requirements in short:** an x86-64-v3 CPU (Intel Haswell / AMD Zen or newer), a Vulkan 1.3 GPU with `VK_KHR_fragment_shader_barycentric` (NVIDIA Turing+, AMD RDNA2+, Intel Arc), 16 GB of RAM or more.
