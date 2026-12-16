@@ -5,6 +5,8 @@
 # Build output
 /target
 /dist
+/result
+/result-*
 **/*.rs.bk
 
 # Editors and OS files

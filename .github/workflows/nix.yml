@@ -1,0 +1,19 @@
+name: Nix package
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build and run through the flake
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v32
+      - name: Check the flake
+        run: nix flake check
+      - name: Run the packaged application
+        run: nix run . -- --version

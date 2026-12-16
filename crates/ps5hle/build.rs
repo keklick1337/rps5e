@@ -7,6 +7,8 @@
 //! `RPS5E_NO_FFMPEG` set) the crate builds with host decoding disabled.
 
 fn main() {
+    const FFMPEG_LIBS: [&str; 5] = ["libavformat", "libavcodec", "libavutil", "libswscale", "libswresample"];
+
     println!("cargo:rustc-check-cfg=cfg(ps5_ffmpeg)");
     println!("cargo:rerun-if-changed=csrc/media.c");
     println!("cargo:rerun-if-env-changed=RPS5E_NO_FFMPEG");
@@ -15,8 +17,8 @@ fn main() {
         return;
     }
     let mut includes = Vec::new();
-    for lib in ["libavformat", "libavcodec", "libavutil", "libswscale", "libswresample"] {
-        match pkg_config::Config::new().probe(lib) {
+    for lib in FFMPEG_LIBS {
+        match pkg_config::Config::new().cargo_metadata(false).probe(lib) {
             Ok(l) => includes.extend(l.include_paths),
             Err(e) => {
                 // Windows builds normally have no FFmpeg (see
@@ -34,5 +36,8 @@ fn main() {
         build.include(inc);
     }
     build.compile("ps5media");
+    for lib in FFMPEG_LIBS {
+        pkg_config::Config::new().probe(lib).expect("FFmpeg disappeared during pkg-config probes");
+    }
     println!("cargo:rustc-cfg=ps5_ffmpeg");
 }

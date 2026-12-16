@@ -53,6 +53,7 @@ Read this file completely before you start. User documentation: `README.md`, `BU
 | `progress/` | `progress.py` (`make stats`), its data, `progress.svg` shown in README |
 | `assets/` | logo, icons (PNG sizes, `.ico`, raw RGBA window icon) |
 | `packaging/` | `rps5e.desktop` |
+| `flake.nix`, `flake.lock` | NixOS package and launcher |
 
 ### Local (`local/`, git-ignored, this machine only)
 

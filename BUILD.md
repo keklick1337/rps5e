@@ -29,6 +29,31 @@ make install          # rps5e, rps5e-cli, desktop entry and icons into ~/.local 
 
 Binaries: `target/release/rps5e` (launcher) and `target/release/rps5e-cli` (command line; the same program). The release profile keeps debug info for crash reports; `cargo build --profile dist` (what `scripts/package.sh` uses) builds stripped binaries into `target/dist/`.
 
+## NixOS
+
+The flake builds native Nix executables with OpenSSL, ALSA, FFmpeg, SDL3 controllers, Opus and the X11/Wayland graphics libraries. Typical NixOS desktop configurations need no additional graphics setting: `services.xserver.enable = true` enables `hardware.graphics.enable` automatically. The graphics option itself defaults to false, so minimal or headless configurations without a configured Vulkan driver can enable it explicitly:
+
+```nix
+hardware.graphics.enable = true;
+```
+
+From the repository:
+
+```sh
+nix run                                # build and open the launcher
+nix run . -- run ~/games/PPSA10112     # run a game from the command line
+nix build                              # binaries in result/bin/
+nix profile install .                  # install the launcher, CLI and desktop entry
+```
+
+`flake.lock` pins the Nix dependencies, so updates to `nixos-unstable` do not change an existing revision. CI checks the flake and runs `rps5e --version` on pull requests. To update and check the dependencies manually:
+
+```sh
+nix flake update
+nix flake check
+nix run . -- --version
+```
+
 ## Windows
 
 The Windows build runs natively on Windows 10 1803+ / Windows 11 and under Wine/Proton. Requirements to run:
